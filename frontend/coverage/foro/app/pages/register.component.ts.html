@@ -1,0 +1,121 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/pages/register.component.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">app/pages</a> register.component.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>14/14</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>2/2</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Component,inject } from '@angular/core'; import { CommonModule } from '@angular/common';
+import { ReactiveFormsModule,FormBuilder,Validators } from '@angular/forms'; import { Router,RouterLink } from '@angular/router'; import { ForumService } from '../forum.service'; import { passwordStrength } from '../password.validators';
+@Component({standalone:true,imports:[CommonModule,ReactiveFormsModule,RouterLink],template:`&lt;div class="container py-4"&gt;&lt;div class="row justify-content-center"&gt;&lt;div class="col-12 col-md-10 col-lg-8"&gt;&lt;section class="card p-3 p-md-4"&gt;&lt;h1 class="h3"&gt;Registro&lt;/h1&gt;
+ &lt;form [formGroup]="form" (ngSubmit)="submit()" novalidate&gt;&lt;div class="row g-3"&gt;
+ &lt;div class="col-12 col-md-6"&gt;&lt;label class="form-label"&gt;Nombre completo&lt;/label&gt;&lt;input class="form-control" formControlName="name"&gt;&lt;small class="text-danger" *ngIf="form.controls.name.touched&amp;&amp;form.controls.name.invalid"&gt;Nombre obligatorio (2-100 caracteres).&lt;/small&gt;&lt;/div&gt;
+ &lt;div class="col-12 col-md-6"&gt;&lt;label class="form-label"&gt;Correo&lt;/label&gt;&lt;input class="form-control" type="email" formControlName="email"&gt;&lt;small class="text-danger" *ngIf="form.controls.email.touched&amp;&amp;form.controls.email.invalid"&gt;Correo válido obligatorio.&lt;/small&gt;&lt;/div&gt;
+ &lt;div class="col-12"&gt;&lt;label class="form-label"&gt;Contraseña&lt;/label&gt;&lt;input class="form-control" type="password" formControlName="password"&gt;&lt;div class="small mt-1" *ngIf="form.controls.password.errors?.['passwordStrength'] as r"&gt;Debe tener 8-20 caracteres, mayúscula, minúscula, número y carácter especial.&lt;/div&gt;&lt;/div&gt;
+ &lt;/div&gt;&lt;div class="alert alert-danger mt-3" *ngIf="error"&gt;El correo ya está registrado.&lt;/div&gt;&lt;button class="btn btn-primary mt-3 w-100" [disabled]="form.invalid"&gt;Registrarme&lt;/button&gt;&lt;/form&gt;&lt;a class="d-block mt-3" routerLink="/login"&gt;Ya tengo cuenta&lt;/a&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`})
+export class RegisterComponent{private fb=inject(FormBuilder);private forum=inject(ForumService);private router=inject(Router);error=false;
+ form=this.fb.nonNullable.group({name:['',[Validators.required,Validators.minLength(2),Validators.maxLength(100)]],email:['',[Validators.required,Validators.email]],password:['',[Validators.required,passwordStrength]]});
+ submit(){if(this.form.invalid)return;const v=this.form.getRawValue();if(!this.forum.register({name:v.name,email:v.email,password:v.password,role:'USUARIO'})){this.error=true;return}this.router.navigate(['/login'])}
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-12T19:11:10.379Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

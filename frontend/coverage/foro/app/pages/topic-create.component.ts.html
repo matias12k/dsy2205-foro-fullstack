@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/pages/topic-create.component.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">app/pages</a> topic-create.component.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>13/13</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>3/3</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Component,inject } from '@angular/core'; import { CommonModule } from '@angular/common'; import { ReactiveFormsModule,FormBuilder,Validators } from '@angular/forms'; import { Router } from '@angular/router'; import { ForumService } from '../forum.service';
+@Component({standalone:true,imports:[CommonModule,ReactiveFormsModule],template:`&lt;div class="container py-4"&gt;&lt;div class="row justify-content-center"&gt;&lt;div class="col-12 col-md-10 col-lg-8"&gt;&lt;section class="card p-4"&gt;&lt;h1 class="h3"&gt;Crear nuevo tema&lt;/h1&gt;&lt;form [formGroup]="form" (ngSubmit)="submit()" novalidate&gt;
+ &lt;div class="mb-3"&gt;&lt;label class="form-label"&gt;Título&lt;/label&gt;&lt;input class="form-control" formControlName="title"&gt;&lt;/div&gt;&lt;div class="mb-3"&gt;&lt;label class="form-label"&gt;Categoría&lt;/label&gt;&lt;select class="form-select" formControlName="categoryId"&gt;&lt;option [ngValue]="null" disabled&gt;Seleccione&lt;/option&gt;&lt;option *ngFor="let c of categories$|async" [ngValue]="c.id"&gt;{{c.name}}&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class="mb-3"&gt;&lt;label class="form-label"&gt;Contenido&lt;/label&gt;&lt;textarea class="form-control" rows="6" formControlName="content"&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;button class="btn btn-primary" [disabled]="form.invalid||!user"&gt;Publicar tema&lt;/button&gt;&lt;/form&gt;&lt;/section&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`})
+export class TopicCreateComponent{private fb=inject(FormBuilder);private forum=inject(ForumService);private router=inject(Router);categories$=this.forum.categories;user=this.forum.currentUser;
+ form=this.fb.nonNullable.group({title:['',[Validators.required,Validators.minLength(5),Validators.maxLength(200)]],categoryId:[null as number|null,[Validators.required]],content:['',[Validators.required,Validators.minLength(10),Validators.maxLength(5000)]]});
+ submit(){if(this.form.invalid||!this.user)return;const v=this.form.getRawValue();this.forum.createTopic({title:v.title,content:v.content,categoryId:v.categoryId!,author:this.user.name});this.router.navigate(['/forum'])}
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-12T19:11:10.379Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    
