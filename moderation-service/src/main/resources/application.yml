@@ -1,0 +1,12 @@
+server:
+  port: ${SERVER_PORT:8083}
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:oracle:thin:@//oracle-db:1521/FREEPDB1}
+    username: ${SPRING_DATASOURCE_USERNAME:foro_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:ForoPassword123}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:oracle.jdbc.OracleDriver}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
